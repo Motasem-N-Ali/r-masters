@@ -23,6 +23,14 @@ Local mode is handy for trying things out. Nothing is shared between browsers.
 
 ## Connect Supabase (one time)
 
+The easiest way is the setup wizard. Run it in a terminal from the repo (Git Bash on Windows):
+
+```sh
+bash scripts/setup-supabase.sh
+```
+
+It opens each Supabase and GitHub page in turn, copies the SQL for you, and saves the keys into `.env`. The same steps by hand:
+
 1. Create a project at [supabase.com](https://supabase.com).
 2. **SQL Editor** → paste and run [`supabase/schema.sql`](supabase/schema.sql). Optionally also run [`supabase/seed.sql`](supabase/seed.sql), a starter legend based on the interview book.
 3. **Authentication → Users → Add user**: create the thesis author's account (email + password, auto-confirm).
@@ -31,7 +39,7 @@ Local mode is handy for trying things out. Nothing is shared between browsers.
    insert into public.admins (user_id) select id from auth.users where email = 'AUTHOR_EMAIL';
    ```
 5. **Authentication → Sign In / Providers**: turn off "Allow new users to sign up". Strangers couldn't edit anyway, since only `admins` can write, but this keeps the user list clean.
-6. **Project Settings → API**: copy the Project URL and the anon public key into `.env` (see `.env.example`):
+6. **Project Settings → API Keys**: copy the Project URL and the public key (`sb_publishable_…`, or `anon public` on older projects) into `.env` (see `.env.example`):
    ```
    VITE_SUPABASE_URL=https://xxxx.supabase.co
    VITE_SUPABASE_ANON_KEY=eyJ...

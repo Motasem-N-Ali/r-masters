@@ -29,7 +29,7 @@ The easiest way is the setup wizard. Run it in a terminal from the repo (Git Bas
 bash scripts/setup-supabase.sh
 ```
 
-It opens each Supabase and GitHub page in turn, copies the SQL for you, and saves the keys into `.env`. The same steps by hand:
+It opens each Supabase page in turn, copies the SQL for you, and saves the keys into `.env` and the workflow files. The same steps by hand:
 
 1. Create a project at [supabase.com](https://supabase.com).
 2. **SQL Editor** → paste and run [`supabase/schema.sql`](supabase/schema.sql). Optionally also run [`supabase/seed.sql`](supabase/seed.sql), a starter legend based on the interview book.
@@ -39,18 +39,19 @@ It opens each Supabase and GitHub page in turn, copies the SQL for you, and save
    insert into public.admins (user_id) select id from auth.users where email = 'AUTHOR_EMAIL';
    ```
 5. **Authentication → Sign In / Providers**: turn off "Allow new users to sign up". Strangers couldn't edit anyway, since only `admins` can write, but this keeps the user list clean.
-6. **Project Settings → API Keys**: copy the Project URL and the public key (`sb_publishable_…`, or `anon public` on older projects) into `.env` (see `.env.example`):
+6. **Project Settings → API Keys**: copy the Project URL and the public key (`sb_publishable_…`, or `anon public` on older projects). Put them in `.env` for local development (see `.env.example`):
    ```
    VITE_SUPABASE_URL=https://xxxx.supabase.co
-   VITE_SUPABASE_ANON_KEY=eyJ...
+   VITE_SUPABASE_ANON_KEY=sb_publishable_...
    ```
-   The anon key is meant to be public. The rules in `schema.sql` keep the public map read-only.
+   Put the same two values into the `env:` blocks of `.github/workflows/deploy.yml` and `keepalive.yml`. The public key is meant to be public: every visitor's browser receives it. The rules in `schema.sql` keep the data read-only for everyone except admins.
+
+The current project is `odlgvzazimxfxhqxxvec` (Frankfurt).
 
 ## Deploy to GitHub Pages
 
 1. Repo **Settings → Pages → Source: GitHub Actions**.
-2. Repo **Settings → Secrets and variables → Actions**: add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-3. Push to `main`. [`deploy.yml`](.github/workflows/deploy.yml) runs the tests, builds, and publishes to `https://<user>.github.io/r-masters/`. The admin is at `…/r-masters/admin/`.
+2. Push to `main`. [`deploy.yml`](.github/workflows/deploy.yml) runs the tests, builds, and publishes to `https://<user>.github.io/r-masters/`. The admin is at `…/r-masters/admin/`.
 
 Free GitHub Pages needs a public repository. That's fine here: the content lives in Supabase, not in the repo.
 

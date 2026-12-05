@@ -369,23 +369,16 @@ write_env VITE_SUPABASE_ANON_KEY "$VITE_SUPABASE_ANON_KEY"
 pause
 
 # ── 8 ────────────────────────────────────────────────────────────────────
-stage "Give the keys to GitHub and redeploy"
-set_secret VITE_SUPABASE_URL "$VITE_SUPABASE_URL"
-set_secret VITE_SUPABASE_ANON_KEY "$VITE_SUPABASE_ANON_KEY"
-if (( ${#WRITTEN_SECRET[@]} < 2 )); then
-  say "Add two repository secrets by hand. Both values are public keys, safe to show."
-  open_url "https://github.com/${REPO}/settings/secrets/actions/new"
-  step "Name: ${BOLD}VITE_SUPABASE_URL${RESET}"
-  step "Secret: ${VITE_SUPABASE_URL}"
-  step "Click \"Add secret\", then \"New repository secret\" again:"
-  step "Name: ${BOLD}VITE_SUPABASE_ANON_KEY${RESET}"
-  step "Secret: ${VITE_SUPABASE_ANON_KEY}"
-  pause "Both added? Press Enter"
-  SKIPPED=()   # done by hand just now
-fi
-say "Now rebuild the site with the new keys."
+stage "Point the site at this project and redeploy"
+say "The project URL and public key go straight into the two workflow files"
+say "(they are public by design; the database rules protect editing)."
+for f in .github/workflows/deploy.yml .github/workflows/keepalive.yml; do
+  sed -i.bak -E "s#((VITE_SUPABASE_)?URL): https://[a-z0-9]+\.supabase\.co#\1: ${VITE_SUPABASE_URL}#; s#((VITE_SUPABASE_ANON_)?KEY): [^ ]+#\1: ${VITE_SUPABASE_ANON_KEY}#" "$f"
+  rm -f "$f.bak"
+  printf '  %s✓ updated%s %s\n' "$GREEN" "$RESET" "$f"
+done
+step "Commit and push those two files (or ask Claude Code to). The push redeploys the site."
 open_url "https://github.com/${REPO}/actions/workflows/deploy.yml"
-step "Click \"Run workflow\" (right side) → keep branch main → \"Run workflow\"."
 step "Wait about 2 minutes for a green tick, then open the site:"
 note "  map:   https://motasem-n-ali.github.io/r-masters/"
 note "  admin: https://motasem-n-ali.github.io/r-masters/admin/  (sign in as ${AUTHOR_EMAIL})"

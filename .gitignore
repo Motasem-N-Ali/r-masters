@@ -4,3 +4,7 @@ dev-dist/
 .env
 .env.local
 *.log
+
+# Local-only credentials (never commit)
+.supabase-token
+author-login.txt

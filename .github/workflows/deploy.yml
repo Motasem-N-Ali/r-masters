@@ -1,6 +1,5 @@
 # Builds the site and publishes it to GitHub Pages on every push to main.
-# One-time setup: repo Settings → Pages → Source: "GitHub Actions";
-# Settings → Secrets and variables → Actions → add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
+# One-time setup: repo Settings → Pages → Source: "GitHub Actions".
 name: Deploy to GitHub Pages
 
 on:
@@ -30,8 +29,10 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          # Public by design: every visitor's browser receives these. Editing is protected by the
+          # database rules in supabase/schema.sql (only accounts in public.admins can write).
+          VITE_SUPABASE_URL: https://odlgvzazimxfxhqxxvec.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_sRiAlbLJNFn79oDd2QoqbA_lxHcJa8-
           BASE_PATH: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:

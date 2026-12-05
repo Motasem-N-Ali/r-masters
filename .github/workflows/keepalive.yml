@@ -15,8 +15,9 @@ jobs:
     steps:
       - name: Read site settings
         env:
-          URL: ${{ secrets.VITE_SUPABASE_URL }}
-          KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          # Same public values as in deploy.yml.
+          URL: https://odlgvzazimxfxhqxxvec.supabase.co
+          KEY: sb_publishable_sRiAlbLJNFn79oDd2QoqbA_lxHcJa8-
         run: |
           if [ -z "$URL" ] || [ -z "$KEY" ]; then echo "Supabase secrets not set; nothing to ping."; exit 0; fi
           # apikey header only: works with both the newer sb_publishable_ keys and legacy anon keys.

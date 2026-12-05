@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>الحواجز — خريطة تفاعلية</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' fill='%23fff' stroke='%238c1c13' stroke-width='3'/%3E%3Cpath d='M9.5 9.5 22.5 22.5M22.5 9.5 9.5 22.5' stroke='%238c1c13' stroke-width='3'/%3E%3C/svg%3E" />
+  </head>
+  <body class="map-page">
+    <div id="map" role="region" aria-label="خريطة الحواجز"></div>
+
+    <header id="site-title" class="site-title" hidden></header>
+
+    <div class="map-tools">
+      <button id="legend-toggle" class="tool-btn" type="button" aria-expanded="false" aria-controls="legend">
+        <span aria-hidden="true">▦</span> مفتاح الخريطة
+      </button>
+      <button id="about-toggle" class="tool-btn" type="button" aria-haspopup="dialog">
+        <span aria-hidden="true">ⓘ</span> عن الرسالة
+      </button>
+      <label id="tag-filter-wrap" class="tool-select" hidden>
+        <span>الموضوع</span>
+        <select id="tag-filter"></select>
+      </label>
+    </div>
+
+    <section id="legend" class="legend" aria-labelledby="legend-title" hidden></section>
+    <p id="filter-note" class="filter-note" role="status" hidden></p>
+
+    <aside id="panel" class="panel" aria-label="تفاصيل الحاجز" aria-hidden="true" tabindex="-1"></aside>
+
+    <dialog id="about" class="about" aria-labelledby="about-title"></dialog>
+
+    <div id="status" class="status" role="status" hidden></div>
+    <div id="drop-hint" class="drop-hint" hidden>أفلت ملف النسخة الاحتياطية هنا لعرضه على الخريطة</div>
+
+    <script type="module" src="/src/map/main.js"></script>
+  </body>
+</html>
